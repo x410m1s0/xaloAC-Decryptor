@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./output:/app/output
+      - ./logs:/app/logs
+    environment:
+      - XALOAC_DB_URL=postgresql://xaloac:xaloac@db:5432/xaloac
+      - XALOAC_REDIS_URL=redis://redis:6379
+    depends_on:
+      - db
+      - redis
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: xaloac
+      POSTGRES_PASSWORD: xaloac
+      POSTGRES_DB: xaloac
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+
+  worker:
+    build: .
+    command: uv run celery -A src.xaloac.infrastructure.messaging.task_queue worker -l INFO
+    depends_on:
+      - redis
+      - db
+
+  scheduler:
+    build: .
+    command: uv run celery -A src.xaloac.infrastructure.messaging.task_queue beat -l INFO
+    depends_on:
+      - redis
+
+volumes:
+  pgdata:

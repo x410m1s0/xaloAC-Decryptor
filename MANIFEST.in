@@ -1,0 +1,59 @@
+include README.md
+include CHANGELOG.md
+include LICENSE
+include CONTRIBUTING.md
+include SECURITY.md
+include SUPPORT.md
+include CODE_OF_CONDUCT.md
+include pyproject.toml
+include config.yaml
+include .env.example
+include .gitignore
+include .gitattributes
+include .pre-commit-config.yaml
+include Makefile
+include Dockerfile
+include docker-compose.yml
+include alembic.ini
+include mkdocs.yml
+
+recursive-include src *.py
+recursive-include src *.json
+recursive-include src *.html
+recursive-include src *.yaml
+recursive-include src *.yml
+
+recursive-include docs *.md
+recursive-include docs *.png
+recursive-include docs *.svg
+
+recursive-include plugins *.py
+recursive-include plugins *.json
+recursive-include plugins *.md
+
+recursive-include alembic *.py
+recursive-include alembic *.mako
+
+recursive-include scripts *.py
+recursive-include tests *.py
+
+recursive-include .github *.yml
+recursive-include .github *.md
+
+prune __pycache__
+prune *.pyc
+prune *.pyo
+prune .git
+prune .github
+prune output
+prune logs
+prune temp
+prune .venv
+prune .pytest_cache
+prune .mypy_cache
+prune .ruff_cache
+prune htmlcov
+prune site
+prune dist
+prune build
+prune *.egg-info

@@ -1,0 +1,15 @@
+{
+    "name": "example_plugin",
+    "version": "1.0.0",
+    "author": "Developer",
+    "description": "Example plugin demonstrating the XALOAC SDK",
+    "category": "custom",
+    "api_version": "9.0",
+    "license": "MIT",
+    "tags": ["example", "demo", "template"],
+    "dependencies": [],
+    "entry_points": {
+        "analyzers": ["ExampleAnalyzer"],
+        "reporters": ["ExampleReporter"]
+    }
+}

@@ -1,0 +1,25 @@
+paths:
+  output_dir: "output"
+  log_dir: "logs"
+  temp_dir: "temp"
+
+browsers:
+  local_state_paths:
+    - "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Local State"
+    - "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Local State"
+
+logging:
+  level: "DEBUG"
+  colored: true
+  max_bytes: 10485760
+  backup_count: 5
+
+performance:
+  max_threads: 4
+
+reports:
+  html: true
+  text: true
+  json: true
+  markdown: true
+  csv: true
