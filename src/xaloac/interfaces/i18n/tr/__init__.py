@@ -1,0 +1,2 @@
+# xaloAC
+# Türkçe dil paketi

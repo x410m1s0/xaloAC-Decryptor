@@ -1,0 +1,2 @@
+# xaloAC
+"""Veritabanı migrasyonları"""
